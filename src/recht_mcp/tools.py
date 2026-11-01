@@ -600,9 +600,9 @@ def t_listCitingDecisions(args: dict, backend: Backend) -> dict:
 CASE_URL = re.compile(r"^(?:https?://[^/]+)?/rechtsprechung/([^/?#]+)/"
                       r"(\d{4}-\d{2}-\d{2})/([^/?#]+)/?(?:[?#].*)?$")
 
-CASE_KEY_HINT = ("`case` takes a juris doknr, an ECLI, or this site's decision "
+CASE_KEY_HINT = ("`case` takes a stored decision id, an ECLI, or this site's decision "
                  "URL (as `search` returns it). For an Aktenzeichen, call "
-                 "`resolveIdentifiers` first — it returns the doknr.")
+                 "`resolveIdentifiers` first — it returns the id.")
 
 
 def _refuse_textless(payload: dict, because: str) -> None:
@@ -984,9 +984,10 @@ TOOLS: list[dict] = [
             "held for Bayern, Brandenburg, Nordrhein-Westfalen and Sachsen.\n\n"
             "Decision hits come back already anchored at the best-matching "
             "Randnummer (…#rd_51), so you can quote a paragraph rather than a "
-            "document, AND carry `doknr` — the key `listCasePassages`, "
-            "`listCitedAuthorities` and `listCitingDecisions` take, so you can go "
-            "straight from a search hit to that decision's passages or its "
+            "document. Each hit carries `court`, `aktenzeichen`, `ecli` and `url`; "
+            "pass that `url` (or the ECLI) as the `case` argument to "
+            "`listCasePassages`, `listCitedAuthorities` or `listCitingDecisions` to "
+            "go straight from a search hit to that decision's passages or its "
             "authorities without resolving anything first. Query in German; write "
             "raw umlauts, they are handled."),
         "schema": {
@@ -1130,8 +1131,8 @@ TOOLS: list[dict] = [
                 "law": {"type": "string", "examples": ["DSGVO", "RVG", "BGB"]},
                 "ref": {"type": "string", "examples": ["83", "3a", "288"]},
                 "case": {"type": "string",
-                         "description": ("A juris doknr, an ECLI, or this site's "
-                                         "decision URL as `search` returns it."),
+                         "description": ("A stored decision id, an ECLI, or this "
+                                         "site's decision URL as `search` returns it."),
                          "examples": ["ECLI:DE:BAG:2018:250918.U.8AZR26.18.0"]},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 20},
                 "offset": {"type": "integer", "minimum": 0, "default": 0,
@@ -1165,8 +1166,8 @@ TOOLS: list[dict] = [
             "type": "object",
             "properties": {
                 "case": {"type": "string",
-                         "description": ("A juris doknr, an ECLI, or this site's "
-                                         "decision URL as `search` returns it.")},
+                         "description": ("A stored decision id, an ECLI, or this "
+                                         "site's decision URL as `search` returns it.")},
             },
             "required": ["case"],
         },
@@ -1204,8 +1205,8 @@ TOOLS: list[dict] = [
             "type": "object",
             "properties": {
                 "case": {"type": "string",
-                         "description": ("A juris doknr, an ECLI, or this site's "
-                                         "decision URL as `search` returns it.")},
+                         "description": ("A stored decision id, an ECLI, or this "
+                                         "site's decision URL as `search` returns it.")},
                 "offset": {"type": "integer", "minimum": 0, "default": 0},
                 "limit": {"type": "integer", "minimum": 1, "maximum": 400, "default": 30},
                 "around": {"type": ["integer", "string"],
