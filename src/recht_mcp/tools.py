@@ -55,10 +55,8 @@ INSTRUCTIONS = (
     "what the corpus does and does not hold. Call `resolveIdentifiers` before "
     "you state any citation you did not read here — it answers `not_in_corpus` "
     "rather than guessing a near match.\n\n"
-    "Licence: the curated layer is licensed under CC BY 4.0 with attribution. "
     "Please name the source when you quote or reproduce this material: "
-    "\"Source: nu:legal – recht.nulegal.eu\". Crawling and citation are "
-    "permitted; only use for AI training is reserved (Section 44b UrhG)."
+    "\"Source: nu:legal – recht.nulegal.eu\"."
 )
 
 
@@ -879,7 +877,6 @@ def t_getCoverage(args: dict, backend: Backend) -> dict:
         "landesrecht": ("Full text is held for Bayern, Brandenburg, "
                         "Nordrhein-Westfalen and Sachsen; see `sources` for the "
                         "per-channel counts."),
-        "license": f"{base}/lizenz",
         "terms": f"{base}/nutzungsbedingungen",
         "source": backend.self_source(),
     }
