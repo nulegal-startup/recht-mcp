@@ -877,7 +877,6 @@ def t_getCoverage(args: dict, backend: Backend) -> dict:
         "landesrecht": ("Full text is held for Bayern, Brandenburg, "
                         "Nordrhein-Westfalen and Sachsen; see `sources` for the "
                         "per-channel counts."),
-        "license": f"{base}/lizenz",
         "terms": f"{base}/nutzungsbedingungen",
         "source": backend.self_source(),
     }

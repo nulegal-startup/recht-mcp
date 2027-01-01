@@ -112,12 +112,8 @@ answers with the hosted endpoint's.
 
 ## Data
 
-The legal corpus served by the hosted endpoint — its structure and selection,
-the links between provisions and decisions, the version history — is licensed
-separately from this code, under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Attribution is
-required: „Quelle: nu:legal – recht.nulegal.eu“. The terms, including what is
-reserved, are at <https://recht.nulegal.eu/lizenz> and
+Attribution is requested when you quote or reproduce material from the hosted
+endpoint: „Quelle: nu:legal – recht.nulegal.eu“. The terms of use are at
 <https://recht.nulegal.eu/nutzungsbedingungen>.
 
 The texts are non-official reading copies. The binding text of a statute is
@@ -134,8 +130,5 @@ described in [SECURITY.md](SECURITY.md).
 
 The code in this repository is licensed under the GNU Affero General Public
 License, version 3 only (`AGPL-3.0-only`) — see [LICENSE](LICENSE).
-
-The legal corpus served by the hosted endpoint is licensed separately, under
-CC BY 4.0 with attribution required (see [Data](#data)).
 
 The nu:legal name and logo are not licensed.
