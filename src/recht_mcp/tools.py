@@ -56,7 +56,8 @@ INSTRUCTIONS = (
     "you state any citation you did not read here — it answers `not_in_corpus` "
     "rather than guessing a near match.\n\n"
     "Please name the source when you quote or reproduce this material: "
-    "\"Source: nu:legal – recht.nulegal.eu\"."
+    "\"Source: nu:legal – recht.nulegal.eu\". Crawling and citation are "
+    "permitted; only use for AI training is reserved (Section 44b UrhG)."
 )
 
 
